@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X, Youtube } from "lucide-react";
+import { Image } from "@/components/ui/image";
+import { BRAND } from "@/lib/brand";
 
 const NAV = [
   { to: "/schedule", label: "Schedule", code: "01" },
@@ -16,10 +18,13 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 md:h-20 md:px-10">
         <Link to="/" className="group flex items-center gap-3">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inset-0 animate-ping rounded-full bg-[hsl(var(--neon-pink))] opacity-70" />
-            <span className="relative h-2 w-2 rounded-full bg-[hsl(var(--neon-pink))]" />
-          </span>
+          <Image
+            src={BRAND.logo}
+            alt=""
+            aria-hidden="true"
+            className="h-9 w-9 object-contain drop-shadow-[0_0_16px_hsl(var(--neon-violet)/0.55)]"
+            fittingType="fit"
+          />
           <span className="font-heading text-sm font-semibold uppercase tracking-[0.16em] md:text-base">
             FuturaSims
           </span>

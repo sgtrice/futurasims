@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/AuthContext";
 import { Base44Scripts } from "base44:document";
 import appCss from "@/index.css?url";
+import { BRAND } from "@/lib/brand";
 
 export const Route = createRootRoute({
   // Per-page <title>/meta come from each route's head(); this is the shared base.
@@ -22,8 +23,8 @@ export const Route = createRootRoute({
       },
       { name: "theme-color", content: "#08060f" },
     ],
-    // No icon link: the platform adds the app's logo when serving.
     links: [
+      { rel: "icon", type: "image/svg+xml", href: BRAND.logo },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
