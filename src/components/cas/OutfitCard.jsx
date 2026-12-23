@@ -1,24 +1,46 @@
 import { Image } from "@/components/ui/image";
-import { Download } from "lucide-react";
+import { Download, Maximize2 } from "lucide-react";
 import { lookbookLabel } from "@/lib/lookbooks";
 
-export default function OutfitCard({ outfit }) {
+export default function OutfitCard({ outfit, onSelect }) {
   const items = outfit.items || [];
+
+  const media = (
+    <>
+      <Image
+        src={outfit.image}
+        alt={outfit.name}
+        className="h-full w-full object-cover"
+        fittingType="fill"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent" />
+      {onSelect && (
+        <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-foreground/25 bg-background/60 text-foreground opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
+          <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+        </span>
+      )}
+      <div className="absolute bottom-0 left-0 right-0 p-4">
+        <p className="mono-label text-[hsl(var(--neon-pink))]">{lookbookLabel(outfit.theme)}</p>
+        <h3 className="mt-1.5 font-heading text-lg uppercase tracking-[0.06em]">{outfit.name}</h3>
+      </div>
+    </>
+  );
 
   return (
     <article className="panel panel-hover overflow-hidden rounded-lg">
       <div className="relative aspect-[3/4] overflow-hidden">
-        <Image
-          src={outfit.image}
-          alt={outfit.name}
-          className="h-full w-full object-cover"
-          fittingType="fill"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-4">
-          <p className="mono-label text-[hsl(var(--neon-pink))]">{lookbookLabel(outfit.theme)}</p>
-          <h3 className="mt-1.5 font-heading text-lg uppercase tracking-[0.06em]">{outfit.name}</h3>
-        </div>
+        {onSelect ? (
+          <button
+            type="button"
+            onClick={() => onSelect(outfit)}
+            aria-label={`Open ${outfit.name} in a bigger view`}
+            className="group block h-full w-full text-left"
+          >
+            {media}
+          </button>
+        ) : (
+          media
+        )}
       </div>
 
       <div className="p-4">

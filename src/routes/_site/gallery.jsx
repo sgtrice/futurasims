@@ -1,11 +1,8 @@
-import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import PageIntro from "@/components/PageIntro";
 import GalleryGrid from "@/components/gallery/GalleryGrid";
-import LookbookNav from "@/components/gallery/LookbookNav";
-import LookbookSection from "@/components/gallery/LookbookSection";
+import LookbookShelf from "@/components/gallery/LookbookShelf";
 import CasRunway from "@/components/cas/CasRunway";
-import { LOOKBOOKS } from "@/lib/lookbooks";
 import { getCasOutfits, getGallery } from "@/lib/content";
 
 export const Route = createFileRoute("/_site/gallery")({
@@ -32,17 +29,6 @@ export const Route = createFileRoute("/_site/gallery")({
 function GalleryPage() {
   const { items, outfits } = Route.useLoaderData();
   const { theme } = Route.useSearch();
-  const [activeLookbook, setActiveLookbook] = useState(null);
-
-  const counts = outfits.reduce((acc, outfit) => {
-    if (outfit.theme) acc[outfit.theme] = (acc[outfit.theme] || 0) + 1;
-    return acc;
-  }, {});
-
-  const handleSelect = (key) => {
-    setActiveLookbook(key);
-    document.getElementById(`lookbook-${key}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
 
   return (
     <>
@@ -53,16 +39,7 @@ function GalleryPage() {
         icon="cat"
       />
       <CasRunway outfits={outfits} />
-      <LookbookNav active={activeLookbook} onSelect={handleSelect} counts={counts} />
-      <div className="mx-auto max-w-[1400px] space-y-14 px-5 pb-16 md:px-10 md:pb-24">
-        {LOOKBOOKS.map((lookbook) => (
-          <LookbookSection
-            key={lookbook.key}
-            lookbook={lookbook}
-            outfits={outfits.filter((outfit) => outfit.theme === lookbook.key)}
-          />
-        ))}
-      </div>
+      <LookbookShelf outfits={outfits} />
       <GalleryGrid items={items} initialTheme={theme} />
     </>
   );
