@@ -3,6 +3,7 @@ import { Image } from "@/components/ui/image";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import useParallax from "@/hooks/useParallax";
 import { BunnySticker, LlamaSticker } from "@/components/stickers/Stickers";
+import BootSound from "@/components/home/BootSound";
 
 export default function HeroQuote({ heroImage, heroVideo, quote, dateLabel, nextEvent }) {
   const { ref, offset } = useParallax(0.35);
@@ -82,6 +83,10 @@ export default function HeroQuote({ heroImage, heroVideo, quote, dateLabel, next
               This week's schedule
             </Link>
           </div>
+        </div>
+
+        <div className="mt-9">
+          <BootSound />
         </div>
 
         {nextEvent && (
