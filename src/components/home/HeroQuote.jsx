@@ -3,9 +3,8 @@ import { Image } from "@/components/ui/image";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import useParallax from "@/hooks/useParallax";
 import { BunnySticker, LlamaSticker } from "@/components/stickers/Stickers";
-import BootSound from "@/components/home/BootSound";
 
-export default function HeroQuote({ heroImage, heroVideo, quote, dateLabel, nextEvent }) {
+export default function HeroQuote({ heroImage, quote, dateLabel, nextEvent }) {
   const { ref, offset } = useParallax(0.35);
 
   return (
@@ -15,26 +14,12 @@ export default function HeroQuote({ heroImage, heroVideo, quote, dateLabel, next
           className="absolute inset-0 scale-110 will-change-transform"
           style={{ transform: `translate3d(0, ${offset}px, 0) scale(1.14)` }}
         >
-          {heroVideo ? (
-            <video
-              src={heroVideo}
-              poster={heroImage}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-label="FuturaSims channel reel"
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <Image
-              src={heroImage}
-              alt="A neon-lit virtual villa at night with a glowing pool"
-              className="h-full w-full object-cover"
-              fittingType="fill"
-            />
-          )}
+          <Image
+            src={heroImage}
+            alt="A neon-lit virtual villa at night with a glowing pool"
+            className="h-full w-full object-cover"
+            fittingType="fill"
+          />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-background/75 via-background/45 to-background" />
         <div className="absolute inset-0 aurora opacity-50 mix-blend-screen" />
@@ -83,10 +68,6 @@ export default function HeroQuote({ heroImage, heroVideo, quote, dateLabel, next
               This week's schedule
             </Link>
           </div>
-        </div>
-
-        <div className="mt-9">
-          <BootSound />
         </div>
 
         {nextEvent && (

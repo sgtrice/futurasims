@@ -32,7 +32,6 @@ function HomePage() {
     <>
       <HeroQuote
         heroImage={BRAND.heroImage}
-        heroVideo={BRAND.heroVideo}
         quote={quote}
         dateLabel={dateLabel}
         nextEvent={nextEvent}
