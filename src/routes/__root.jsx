@@ -24,7 +24,7 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#08060f" },
     ],
     links: [
-      { rel: "icon", type: "image/svg+xml", href: BRAND.logo },
+      { rel: "icon", type: "image/png", href: BRAND.logo },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
