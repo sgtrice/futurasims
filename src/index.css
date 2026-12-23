@@ -165,6 +165,12 @@
     transform: translateY(-3px);
   }
 
+  .icon-glow {
+    filter: drop-shadow(0 0 6px hsl(var(--neon-blue) / 0.6))
+      drop-shadow(0 0 18px hsl(var(--neon-pink) / 0.5))
+      drop-shadow(0 0 36px hsl(var(--neon-violet) / 0.6));
+  }
+
   .glow-blue {
     box-shadow: 0 0 90px -30px hsl(var(--neon-blue) / 0.85);
   }

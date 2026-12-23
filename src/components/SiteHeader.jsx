@@ -22,7 +22,7 @@ export default function SiteHeader() {
             src={BRAND.logo}
             alt=""
             aria-hidden="true"
-            className="h-9 w-9 object-contain drop-shadow-[0_0_16px_hsl(var(--neon-violet)/0.55)]"
+            className="icon-glow h-9 w-9 object-contain"
             fittingType="fit"
           />
           <span className="font-heading text-sm font-semibold uppercase tracking-[0.16em] md:text-base">
