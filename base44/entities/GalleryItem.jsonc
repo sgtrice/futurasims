@@ -1,0 +1,78 @@
+{
+  "name": "GalleryItem",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "build",
+        "cas",
+        "story",
+        "detail"
+      ],
+      "enumColors": [
+        "blue",
+        "pink",
+        "purple",
+        "gray"
+      ]
+    },
+    "theme": {
+      "type": "string",
+      "enum": [
+        "modern",
+        "cyberpunk",
+        "coastal",
+        "cozy",
+        "streetwear",
+        "glam",
+        "vintage",
+        "futuristic"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "blue",
+        "yellow",
+        "pink",
+        "pink",
+        "gray",
+        "purple"
+      ]
+    },
+    "image": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "title",
+    "image"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

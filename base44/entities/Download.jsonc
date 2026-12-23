@@ -1,0 +1,87 @@
+{
+  "name": "Download",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "build",
+        "cas",
+        "wallpaper",
+        "poses"
+      ],
+      "enumColors": [
+        "blue",
+        "pink",
+        "purple",
+        "yellow"
+      ]
+    },
+    "theme": {
+      "type": "string",
+      "enum": [
+        "modern",
+        "cyberpunk",
+        "coastal",
+        "cozy",
+        "streetwear",
+        "glam",
+        "vintage",
+        "futuristic"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "blue",
+        "yellow",
+        "pink",
+        "pink",
+        "gray",
+        "purple"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "image": {
+      "type": "string"
+    },
+    "file_url": {
+      "type": "string"
+    },
+    "file_size": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "title",
+    "file_url"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
