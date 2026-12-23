@@ -1,0 +1,68 @@
+{
+  "name": "CasOutfit",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "theme": {
+      "type": "string",
+      "enum": [
+        "streetwear",
+        "glam",
+        "vintage",
+        "futuristic"
+      ],
+      "enumColors": [
+        "pink",
+        "pink",
+        "gray",
+        "purple"
+      ]
+    },
+    "image": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "piece": {
+            "type": "string"
+          },
+          "pack": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

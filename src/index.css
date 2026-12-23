@@ -213,6 +213,23 @@
   }
 }
 
+@keyframes runway-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.runway-track {
+  animation: runway-scroll 40s linear infinite;
+}
+
+.runway-track:hover {
+  animation-play-state: paused;
+}
+
 @keyframes drift {
   0%,
   100% {
@@ -234,7 +251,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .rise,
-  .drift {
+  .drift,
+  .runway-track {
     animation: none;
   }
 

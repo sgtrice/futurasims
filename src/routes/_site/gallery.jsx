@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import PageIntro from "@/components/PageIntro";
 import GalleryGrid from "@/components/gallery/GalleryGrid";
 import { PlumbobSticker } from "@/components/stickers/Stickers";
-import { getGallery } from "@/lib/content";
+import { getCasOutfits, getGallery } from "@/lib/content";
+import CasRunway from "@/components/cas/CasRunway";
 
 export const Route = createFileRoute("/_site/gallery")({
   validateSearch: (search) => ({
@@ -18,12 +19,15 @@ export const Route = createFileRoute("/_site/gallery")({
       },
     ],
   }),
-  loader: () => getGallery(),
+  loader: async () => {
+    const [items, outfits] = await Promise.all([getGallery(), getCasOutfits()]);
+    return { items, outfits };
+  },
   component: GalleryPage,
 });
 
 function GalleryPage() {
-  const items = Route.useLoaderData();
+  const { items, outfits } = Route.useLoaderData();
   const { theme } = Route.useSearch();
 
   return (
@@ -35,6 +39,7 @@ function GalleryPage() {
       >
         <PlumbobSticker className="mt-8 h-12 w-12 -rotate-6 drop-shadow-[0_0_20px_rgba(181,123,255,0.5)]" />
       </PageIntro>
+      <CasRunway outfits={outfits} />
       <GalleryGrid items={items} initialTheme={theme} />
     </>
   );

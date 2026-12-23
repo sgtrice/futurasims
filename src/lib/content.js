@@ -66,6 +66,12 @@ export const getGallery = createServerFn({ method: "GET" }).handler(async ({ con
   return items.items;
 });
 
+export const getCasOutfits = createServerFn({ method: "GET" }).handler(async ({ context }) => {
+  const base44 = context.getBase44();
+  const outfits = await base44.entities.CasOutfit.list({ sort: "order", limit: 24 });
+  return outfits.items;
+});
+
 export const getDownloads = createServerFn({ method: "GET" }).handler(async ({ context }) => {
   const base44 = context.getBase44();
   const items = await base44.entities.Download.list({ sort: "order", limit: 100 });
