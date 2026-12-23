@@ -8,16 +8,16 @@
     "theme": {
       "type": "string",
       "enum": [
-        "streetwear",
-        "glam",
-        "vintage",
-        "futuristic"
+        "futuristic",
+        "throwback",
+        "solarpunk",
+        "luxury"
       ],
       "enumColors": [
+        "purple",
         "pink",
-        "pink",
-        "gray",
-        "purple"
+        "green",
+        "yellow"
       ]
     },
     "image": {
@@ -39,6 +39,9 @@
           }
         }
       }
+    },
+    "download_url": {
+      "type": "string"
     },
     "order": {
       "type": "number"

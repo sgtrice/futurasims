@@ -1,5 +1,6 @@
 import { Image } from "@/components/ui/image";
-import { themeLabel } from "@/lib/themes";
+import { Download } from "lucide-react";
+import { lookbookLabel } from "@/lib/lookbooks";
 
 export default function OutfitCard({ outfit }) {
   const items = outfit.items || [];
@@ -15,7 +16,7 @@ export default function OutfitCard({ outfit }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-4">
-          <p className="mono-label text-[hsl(var(--neon-pink))]">{themeLabel(outfit.theme)}</p>
+          <p className="mono-label text-[hsl(var(--neon-pink))]">{lookbookLabel(outfit.theme)}</p>
           <h3 className="mt-1.5 font-heading text-lg uppercase tracking-[0.06em]">{outfit.name}</h3>
         </div>
       </div>
@@ -35,6 +36,22 @@ export default function OutfitCard({ outfit }) {
             </li>
           ))}
         </ul>
+
+        {outfit.download_url ? (
+          <a
+            href={outfit.download_url}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[hsl(var(--neon-violet))] px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-primary-foreground transition-shadow duration-300 hover:shadow-[0_0_30px_-10px_hsl(var(--neon-violet))]"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            Download sim
+          </a>
+        ) : (
+          <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+            Sim file coming soon
+          </p>
+        )}
       </div>
     </article>
   );
