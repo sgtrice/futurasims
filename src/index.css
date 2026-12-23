@@ -119,6 +119,11 @@
     color: hsl(var(--muted-foreground));
   }
 
+  .hero-shadow {
+    text-shadow: 0 1px 3px rgba(4, 2, 12, 0.95), 0 4px 16px rgba(4, 2, 12, 0.9),
+      0 10px 44px rgba(4, 2, 12, 0.85);
+  }
+
   .font-quote {
     font-family: var(--font-quote);
   }
