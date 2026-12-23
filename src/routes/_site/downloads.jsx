@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import PageIntro from "@/components/PageIntro";
 import DownloadsGrid from "@/components/downloads/DownloadsGrid";
-import { StickerRow } from "@/components/stickers/Stickers";
+import IconRow from "@/components/icons/IconRow";
 import { getDownloads } from "@/lib/content";
 
 export const Route = createFileRoute("/_site/downloads")({
@@ -27,8 +27,9 @@ function DownloadsPage() {
         code="[ 04 — downloads ]"
         title="Take the files with you."
         description="Tray files, CC lists, wallpapers and pose packs. Free to use, credit appreciated, no paywalls."
+        icon="panda"
       >
-        <StickerRow />
+        <IconRow />
       </PageIntro>
       <DownloadsGrid items={items} />
     </>

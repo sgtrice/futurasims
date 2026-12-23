@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Image } from "@/components/ui/image";
 import { X } from "lucide-react";
-import StickerCover from "@/components/stickers/StickerCover";
+import IconCover from "@/components/icons/IconCover";
 import { THEME_GROUPS, themeLabel } from "@/lib/themes";
 
 export default function GalleryGrid({ items, initialTheme }) {
@@ -83,7 +83,7 @@ export default function GalleryGrid({ items, initialTheme }) {
                   fittingType="fill"
                 />
               ) : (
-                <StickerCover variant={item.category} className="aspect-[4/5]" />
+                <IconCover variant={item.category} className="aspect-[4/5]" />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-background/85 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-95" />
               <div className="absolute bottom-0 left-0 right-0 p-4">
@@ -129,7 +129,7 @@ export default function GalleryGrid({ items, initialTheme }) {
                 fittingType="fit"
               />
             ) : (
-              <StickerCover variant={active.category} className="h-[40vh]" />
+              <IconCover variant={active.category} className="h-[40vh]" />
             )}
             <figcaption className="border-t border-border bg-card p-4">
               <p className="mono-label text-[hsl(var(--neon-blue))]">

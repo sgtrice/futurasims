@@ -11,6 +11,7 @@ export default function NewsPreview({ items }) {
     <section className="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
       <SectionHeader
         code="[ 05 — news ]"
+        icon="curtain"
         title="Studio notes."
         action={
           <Link

@@ -27,6 +27,7 @@ function NewsPage() {
         code="[ 05 — news ]"
         title="Studio notes."
         description="Series announcements, build releases and the occasional milestone post."
+        icon="curtain"
       />
       <section className="mx-auto max-w-[1400px] px-5 py-14 md:px-10 md:py-20">
         {!featured && <p className="text-sm text-muted-foreground">No posts yet.</p>}

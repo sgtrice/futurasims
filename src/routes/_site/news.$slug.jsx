@@ -3,7 +3,7 @@ import ReactMarkdown from "react-markdown";
 import { Image } from "@/components/ui/image";
 import { ArrowLeft } from "lucide-react";
 import NewsCard from "@/components/NewsCard";
-import StickerCover from "@/components/stickers/StickerCover";
+import IconCover from "@/components/icons/IconCover";
 import useParallax from "@/hooks/useParallax";
 import { formatLongDate } from "@/lib/format";
 import { getPost } from "@/lib/content";
@@ -42,7 +42,7 @@ function NewsPostPage() {
               fittingType="fill"
             />
           ) : (
-            <StickerCover variant={post.tag} />
+            <IconCover variant={post.tag} />
           )}
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Image } from "@/components/ui/image";
-import StickerCover from "@/components/stickers/StickerCover";
+import IconCover from "@/components/icons/IconCover";
 import { ArrowUpRight } from "lucide-react";
 import { formatLongDate } from "@/lib/format";
 
@@ -22,7 +22,7 @@ export default function NewsCard({ post, featured = false }) {
             fittingType="fill"
           />
         ) : (
-          <StickerCover variant={post.tag} />
+          <IconCover variant={post.tag} />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent" />
       </div>

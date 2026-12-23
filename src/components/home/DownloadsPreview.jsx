@@ -9,6 +9,7 @@ export default function DownloadsPreview({ items }) {
       <div className="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
         <SectionHeader
           code="[ 04 — downloads ]"
+          icon="panda"
           title="Take the files with you."
           description="Tray files, CC lists, wallpapers and pose packs. Free, always."
           action={

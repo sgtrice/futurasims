@@ -1,7 +1,7 @@
 import { Image } from "@/components/ui/image";
 import SectionHeader from "@/components/SectionHeader";
 import OutfitCard from "@/components/cas/OutfitCard";
-import { BunnySticker } from "@/components/stickers/Stickers";
+import NeonIcon from "@/components/icons/NeonIcon";
 
 export default function CasRunway({ outfits }) {
   if (!outfits?.length) return null;
@@ -13,7 +13,7 @@ export default function CasRunway({ outfits }) {
         title="The runway, look by look."
         description="Every CAS look from the latest season, walking in order. Each card lists the exact pieces and the pack each one comes from."
         action={
-          <BunnySticker className="h-9 w-9 -rotate-6 drop-shadow-[0_0_16px_rgba(77,201,255,0.5)]" />
+          <NeonIcon name="woman" className="h-10 w-10" />
         }
       />
 

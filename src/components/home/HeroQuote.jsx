@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Image } from "@/components/ui/image";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import useParallax from "@/hooks/useParallax";
-import { BunnySticker, LlamaSticker } from "@/components/stickers/Stickers";
+import NeonIcon from "@/components/icons/NeonIcon";
 
 export default function HeroQuote({ heroImage, quote, dateLabel, nextEvent }) {
   const { ref, offset } = useParallax(0.35);
@@ -29,13 +29,13 @@ export default function HeroQuote({ heroImage, quote, dateLabel, nextEvent }) {
         className="pointer-events-none absolute right-6 top-24 hidden lg:block xl:right-20"
         aria-hidden="true"
       >
-        <BunnySticker className="drift h-24 w-24 rotate-6 drop-shadow-[0_0_34px_rgba(77,201,255,0.55)]" />
+        <NeonIcon name="woman" alt="FuturaSims creator" className="drift h-28 w-28 rotate-3" />
       </div>
       <div
         className="pointer-events-none absolute right-40 top-56 hidden xl:block"
         aria-hidden="true"
       >
-        <LlamaSticker className="h-16 w-16 -rotate-12 drop-shadow-[0_0_28px_rgba(255,127,196,0.5)]" />
+        <NeonIcon name="alien" className="h-20 w-20 -rotate-6" />
       </div>
 
       <div className="relative mx-auto flex min-h-[74vh] max-w-[1400px] flex-col justify-end px-5 pb-24 pt-20 md:min-h-[86vh] md:px-10 md:pb-32 md:pt-28">

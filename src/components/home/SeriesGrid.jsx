@@ -13,6 +13,7 @@ export default function SeriesGrid({ items }) {
     <section className="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
       <SectionHeader
         code="[ 01 — what i make ]"
+        icon="building"
         title="Four kinds of video, one save file."
         description="Pick a lane. Every series has its own rhythm, its own set of rules, and its own folder in the downloads."
       />

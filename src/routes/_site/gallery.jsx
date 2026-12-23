@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import PageIntro from "@/components/PageIntro";
 import GalleryGrid from "@/components/gallery/GalleryGrid";
-import { PlumbobSticker } from "@/components/stickers/Stickers";
 import { getCasOutfits, getGallery } from "@/lib/content";
 import CasRunway from "@/components/cas/CasRunway";
 
@@ -36,9 +35,8 @@ function GalleryPage() {
         code="[ 03 — gallery ]"
         title="Renders, lookbooks and set stills."
         description="Filter by building themes or CAS themes. Everything here comes from a build or an episode you can watch."
-      >
-        <PlumbobSticker className="mt-8 h-12 w-12 -rotate-6 drop-shadow-[0_0_20px_rgba(181,123,255,0.5)]" />
-      </PageIntro>
+        icon="cat"
+      />
       <CasRunway outfits={outfits} />
       <GalleryGrid items={items} initialTheme={theme} />
     </>
