@@ -21,8 +21,9 @@ export default function HeroQuote({ heroImage, quote, dateLabel, nextEvent }) {
             fittingType="fill"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-background/75 via-background/45 to-background" />
-        <div className="absolute inset-0 aurora opacity-50 mix-blend-screen" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/15 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/45 to-transparent" />
+        <div className="absolute inset-0 aurora opacity-25 mix-blend-screen" />
       </div>
 
       <div
@@ -41,11 +42,11 @@ export default function HeroQuote({ heroImage, quote, dateLabel, nextEvent }) {
       <div className="relative mx-auto flex min-h-[74vh] max-w-[1400px] flex-col justify-end px-5 pb-24 pt-20 md:min-h-[86vh] md:px-10 md:pb-32 md:pt-28">
         <div className="rise max-w-3xl">
           <p className="mono-label text-[hsl(var(--neon-blue))]">[ transmission_01 — the studio ]</p>
-          <h1 className="mt-6 font-heading text-[15vw] font-semibold uppercase leading-[0.82] tracking-[-0.04em] sm:text-[11vw] md:text-[8.5rem]">
+          <h1 className="mt-6 font-heading text-[15vw] font-semibold uppercase leading-[0.82] tracking-[-0.04em] drop-shadow-[0_6px_28px_rgba(4,2,12,0.95)] sm:text-[11vw] md:text-[8.5rem]">
             <span className="gradient-text">Futura</span>
             <span className="text-foreground">Sims</span>
           </h1>
-          <p className="mt-7 max-w-xl text-[15px] leading-relaxed text-foreground/80 md:text-lg">
+          <p className="mt-7 max-w-xl text-[15px] leading-relaxed text-foreground/90 drop-shadow-[0_2px_12px_rgba(4,2,12,0.95)] md:text-lg">
             Builds, character creation and story series from a neon-lit corner of the simulation.
             New episodes weekly, live builds most Wednesdays.
           </p>
