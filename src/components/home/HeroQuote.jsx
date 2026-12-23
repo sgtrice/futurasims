@@ -16,7 +16,7 @@ export default function HeroQuote({ heroImage, quote, dateLabel, nextEvent }) {
         >
           <Image
             src={heroImage}
-            alt="A neon-lit virtual villa at night with a glowing pool"
+            alt="A neon-lit Sims 4 pool terrace at night"
             className="h-full w-full object-cover"
             fittingType="fill"
           />
