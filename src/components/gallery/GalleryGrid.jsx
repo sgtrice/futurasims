@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import IconCover from "@/components/icons/IconCover";
 import { THEME_GROUPS, themeLabel } from "@/lib/themes";
 
-export default function GalleryGrid({ items, initialTheme }) {
+export default function GalleryGrid({ items, initialTheme, groups = THEME_GROUPS }) {
   const [theme, setTheme] = useState(initialTheme || "all");
   const [active, setActive] = useState(null);
 
@@ -48,7 +48,7 @@ export default function GalleryGrid({ items, initialTheme }) {
           </button>
         </div>
 
-        {THEME_GROUPS.map((group) => {
+        {groups.map((group) => {
           const available = group.themes.filter((option) => counts[option.value]);
           if (!available.length) return null;
           return (

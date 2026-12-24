@@ -7,7 +7,7 @@ import { BRAND } from "@/lib/brand";
 const NAV = [
   { to: "/schedule", label: "Schedule", code: "01" },
   { to: "/gallery", label: "CAS", code: "02" },
-  { to: "/", hash: "builds", label: "Builds", code: "03" },
+  { to: "/builds", label: "Builds", code: "03" },
   { to: "/", hash: "stories", label: "Stories", code: "04" },
   { to: "/", hash: "challenges", label: "Challenges", code: "05" },
   { to: "/news", label: "News", code: "06" },

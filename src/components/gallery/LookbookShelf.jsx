@@ -91,6 +91,7 @@ export default function LookbookShelf({ outfits }) {
                 lookbook={lookbook}
                 cover={coverFor(lookbook.key)}
                 count={countFor(lookbook.key)}
+                countLabel={countFor(lookbook.key) === 1 ? "look" : "looks"}
                 onSelect={() => setOpenKey(lookbook.key)}
               />
             ))}
