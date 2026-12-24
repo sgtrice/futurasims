@@ -26,6 +26,13 @@ export default function GalleryGrid({ items, initialTheme }) {
 
   return (
     <section className="mx-auto max-w-[1400px] px-5 py-14 md:px-10 md:py-20">
+      <div className="mb-8">
+        <p className="mono-label text-[hsl(var(--neon-blue))]">[ renders — filter ]</p>
+        <h2 className="mt-3 font-heading text-2xl uppercase tracking-[0.05em] md:text-3xl">
+          Browse by category
+        </h2>
+      </div>
+
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-2">
           <button
