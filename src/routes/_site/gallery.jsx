@@ -37,8 +37,8 @@ function GalleryPage() {
         description="Pick a lookbook to see every CAS look in it, with the pack breakdown and the sim file for each one."
         icon="cat"
       />
-      <LookbookShelf outfits={outfits} />
       <GalleryGrid items={items} initialTheme={theme} />
+      <LookbookShelf outfits={outfits} />
     </>
   );
 }

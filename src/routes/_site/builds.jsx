@@ -36,8 +36,8 @@ function BuildsPage() {
         description="Pick a build book to see every lot inside it, then browse the renders by theme."
         icon="building"
       />
-      <BuildBooks builds={builds} />
       <GalleryGrid items={builds} groups={BUILDING_GROUPS} />
+      <BuildBooks builds={builds} />
     </>
   );
 }
