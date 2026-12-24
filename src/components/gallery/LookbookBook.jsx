@@ -7,6 +7,7 @@ export default function LookbookBook({
   onSelect,
   kindLabel = "lookbook",
   countLabel = "looks",
+  showIcon = false,
 }) {
   return (
     <button
@@ -45,6 +46,18 @@ export default function LookbookBook({
             <span className="mono-label text-[hsl(var(--neon-pink))]">{lookbook.code}</span>
             <span className="mono-label">{count} {countLabel}</span>
           </div>
+
+          {showIcon && (
+            <span className="icon-glow h-11 w-11 overflow-hidden rounded-full md:h-14 md:w-14">
+              <Image
+                src={lookbook.icon}
+                alt=""
+                aria-hidden="true"
+                className="h-full w-full object-cover"
+                fittingType="fill"
+              />
+            </span>
+          )}
 
           <div>
             <span className="mono-label block text-[hsl(var(--neon-blue))]">{kindLabel}</span>

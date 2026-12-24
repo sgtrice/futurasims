@@ -117,6 +117,7 @@ export default function BuildBooks({ builds, theme = "all" }) {
                 onSelect={() => setOpenKey(book.key)}
                 kindLabel="build book"
                 countLabel={countFor(book.key) === 1 ? "build" : "builds"}
+                showIcon
               />
             ))}
           </div>
