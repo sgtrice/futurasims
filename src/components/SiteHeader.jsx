@@ -6,9 +6,12 @@ import { BRAND } from "@/lib/brand";
 
 const NAV = [
   { to: "/schedule", label: "Schedule", code: "01" },
-  { to: "/gallery", label: "Gallery", code: "02" },
-  { to: "/downloads", label: "Downloads", code: "03" },
-  { to: "/news", label: "News", code: "04" },
+  { to: "/gallery", label: "CAS", code: "02" },
+  { to: "/", hash: "builds", label: "Builds", code: "03" },
+  { to: "/", hash: "stories", label: "Stories", code: "04" },
+  { to: "/", hash: "challenges", label: "Challenges", code: "05" },
+  { to: "/news", label: "News", code: "06" },
+  { to: "/downloads", label: "Downloads", code: "07" },
 ];
 
 export default function SiteHeader() {
@@ -28,14 +31,16 @@ export default function SiteHeader() {
           <span className="font-heading text-sm font-semibold uppercase tracking-[0.16em] md:text-base">
             FuturaSims
           </span>
-          <span className="mono-label hidden lg:block">/ virtual architecture</span>
+          <span className="mono-label hidden xl:block">/ virtual architecture</span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-5 md:flex lg:gap-7">
           {NAV.map((item) => (
             <Link
-              key={item.to}
+              key={item.to + (item.hash ?? "")}
               to={item.to}
+              hash={item.hash}
+              activeOptions={{ includeHash: Boolean(item.hash) }}
               className="group flex items-baseline gap-1.5 transition-colors duration-300 hover:text-foreground"
               activeProps={{ className: "text-foreground" }}
               inactiveProps={{ className: "text-muted-foreground" }}
@@ -73,8 +78,9 @@ export default function SiteHeader() {
           <nav className="flex flex-col">
             {NAV.map((item) => (
               <Link
-                key={item.to}
+                key={item.to + (item.hash ?? "")}
                 to={item.to}
+                hash={item.hash}
                 onClick={() => setOpen(false)}
                 className="flex items-baseline gap-3 border-b border-border/50 py-3.5 last:border-0"
               >

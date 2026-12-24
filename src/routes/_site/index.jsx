@@ -36,6 +36,7 @@ function HomePage() {
       <SchedulePreview events={events} nextEvent={nextEvent} />
       <GalleryPreview outfits={outfits} />
       <SeriesSection
+        id="builds"
         code="[ 03 — builds ]"
         icon="building"
         title="Architectural Builds"
@@ -43,6 +44,7 @@ function HomePage() {
         items={byKind("building")}
       />
       <SeriesSection
+        id="stories"
         code="[ 04 — stories ]"
         icon="alien"
         title="Stories"
@@ -50,6 +52,7 @@ function HomePage() {
         items={byKind("stories")}
       />
       <SeriesSection
+        id="challenges"
         code="[ 05 — challenges ]"
         icon="trophy"
         title="Challenges"
