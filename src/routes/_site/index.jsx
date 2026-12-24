@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import HeroQuote from "@/components/home/HeroQuote";
-import SeriesGrid from "@/components/home/SeriesGrid";
+import SeriesSection from "@/components/home/SeriesSection";
 import SchedulePreview from "@/components/home/SchedulePreview";
 import GalleryPreview from "@/components/home/GalleryPreview";
 import DownloadsPreview from "@/components/home/DownloadsPreview";
@@ -27,12 +27,35 @@ function HomePage() {
   const { series, events, nextEvent, gallery, outfits, downloads, news, quote, dateLabel } =
     Route.useLoaderData();
 
+  const byKind = (kind) =>
+    series.filter((item) => (item.title || "").toLowerCase() === kind);
+
   return (
     <>
       <HeroQuote heroImage={BRAND.heroImage} quote={quote} dateLabel={dateLabel} />
       <SchedulePreview events={events} nextEvent={nextEvent} />
       <GalleryPreview items={gallery} outfits={outfits} />
-      <SeriesGrid items={series} />
+      <SeriesSection
+        code="[ 03 — builds ]"
+        icon="building"
+        title="Architectural Builds"
+        description="Full speed-builds from an empty lot to a finished home, with floor plans, materials and the lighting pass."
+        items={byKind("building")}
+      />
+      <SeriesSection
+        code="[ 04 — stories ]"
+        icon="curtain"
+        title="Stories"
+        description="Cinematic story arcs with real sets, camera work and sound."
+        items={byKind("stories")}
+      />
+      <SeriesSection
+        code="[ 05 — challenges ]"
+        icon="alien"
+        title="Challenges"
+        description="Ridiculous rules, tight budgets, one save file."
+        items={byKind("challenges")}
+      />
       <NewsPreview items={news} />
       <DownloadsPreview items={downloads} />
     </>
