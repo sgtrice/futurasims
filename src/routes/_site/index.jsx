@@ -42,6 +42,7 @@ function HomePage() {
         title="Architectural Builds"
         description="Full speed-builds from an empty lot to a finished home, with floor plans, materials and the lighting pass."
         items={byKind("building")}
+        className="md:pt-8"
       />
       <SeriesSection
         id="stories"
