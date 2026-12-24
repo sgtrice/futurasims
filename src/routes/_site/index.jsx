@@ -24,7 +24,7 @@ export const Route = createFileRoute("/_site/")({
 });
 
 function HomePage() {
-  const { series, events, nextEvent, gallery, outfits, downloads, news, quote, dateLabel } =
+  const { series, events, nextEvent, outfits, downloads, news, quote, dateLabel } =
     Route.useLoaderData();
 
   const byKind = (kind) =>
@@ -34,7 +34,7 @@ function HomePage() {
     <>
       <HeroQuote heroImage={BRAND.heroImage} quote={quote} dateLabel={dateLabel} />
       <SchedulePreview events={events} nextEvent={nextEvent} />
-      <GalleryPreview items={gallery} outfits={outfits} />
+      <GalleryPreview outfits={outfits} />
       <SeriesSection
         code="[ 03 — builds ]"
         icon="building"
