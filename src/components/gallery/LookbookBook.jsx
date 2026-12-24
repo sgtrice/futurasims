@@ -28,7 +28,7 @@ export default function LookbookBook({
           <div className="absolute inset-0 aurora" aria-hidden="true" />
         )}
         <div
-          className="absolute inset-0 bg-gradient-to-br from-background/90 via-background/40 to-background/95"
+          className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-background via-background/90 to-transparent"
           aria-hidden="true"
         />
         <div
