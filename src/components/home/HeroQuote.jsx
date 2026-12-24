@@ -83,12 +83,12 @@ export default function HeroQuote({ heroImage, quote, dateLabel, nextEvent }) {
       </div>
 
       <div className="relative mx-auto -mt-14 max-w-[1400px] px-5 pb-4 md:px-10 md:-mt-20">
-        <figure className="panel rise rounded-lg p-7 md:p-12" style={{ "--d": "160ms" }}>
+        <figure className="rise max-w-4xl" style={{ "--d": "160ms" }}>
           <div className="flex items-center justify-between gap-4">
             <p className="mono-label text-[hsl(var(--neon-pink))]">Quote of the day</p>
             <p className="mono-label hidden sm:block">{dateLabel}</p>
           </div>
-          <blockquote className="font-quote mt-6 text-[1.75rem] leading-[1.15] tracking-[-0.01em] md:text-5xl">
+          <blockquote className="font-quote mt-6 text-[1.4rem] font-medium leading-[1.3] tracking-[0.01em] md:text-4xl">
             “{quote?.text}”
           </blockquote>
           <figcaption className="mono-label mt-6">— {quote?.author}</figcaption>
