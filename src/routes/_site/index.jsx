@@ -11,7 +11,7 @@ import { BRAND } from "@/lib/brand";
 export const Route = createFileRoute("/_site/")({
   head: () => ({
     meta: [
-      { title: "FuturaSims — Builds, CAS & Stories from a neon-lit world" },
+      { title: "FuturaSims — Builds, CAS & Interiors from a neon-lit world" },
       {
         name: "description",
         content:
@@ -27,8 +27,8 @@ function HomePage() {
   const { series, events, nextEvent, outfits, downloads, news, quote, dateLabel } =
     Route.useLoaderData();
 
-  const byKind = (kind) =>
-    series.filter((item) => (item.title || "").toLowerCase() === kind);
+  const byKind = (...kinds) =>
+    series.filter((item) => kinds.includes((item.title || "").toLowerCase()));
 
   return (
     <>
@@ -45,12 +45,12 @@ function HomePage() {
         className="md:pt-8"
       />
       <SeriesSection
-        id="stories"
-        code="[ 04 — stories ]"
+        id="interiors"
+        code="[ 04 — interiors ]"
         icon="alien"
-        title="Stories"
-        description="Cinematic story arcs with real sets, camera work and sound."
-        items={byKind("stories")}
+        title="Interiors"
+        description="Room-by-room interior tours with styling notes, palettes and every pack used."
+        items={byKind("interiors", "stories")}
       />
       <SeriesSection
         id="challenges"
