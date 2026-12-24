@@ -45,7 +45,7 @@ export default function GalleryPreview({ items, outfits }) {
       <SectionHeader
         code="[ 03 — gallery ]"
         icon="cat"
-        title="The renders that didn't make the video."
+        title="The Runway"
         action={
           <Link
             to="/gallery"
@@ -58,8 +58,7 @@ export default function GalleryPreview({ items, outfits }) {
       />
 
       <div className="mt-8">
-        <div className="mb-3 flex items-center justify-between gap-4">
-          <p className="mono-label text-[hsl(var(--neon-pink))]">[ cas — runway ]</p>
+        <div className="mb-3 flex items-center justify-end">
           <Link
             to="/gallery"
             className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
