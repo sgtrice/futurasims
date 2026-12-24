@@ -56,14 +56,10 @@ function BuildsPage() {
 
   return (
     <>
-      <PageIntro
-        code="[ 03 — builds ]"
-        title="Pushing the Limit"
-        description="Pick a build book to see every lot inside it, then browse the renders by theme."
-        icon="building"
-      />
+      <PageIntro code="[ 03 — builds ]" title="Pushing the Limit" icon="building">
+        <BuildQuote dayNumber={quoteDayNumber} dateLabel={quoteDateLabel} />
+      </PageIntro>
       <BuildBooks builds={builds} theme={activeTheme} />
-      <BuildQuote dayNumber={quoteDayNumber} dateLabel={quoteDateLabel} />
       <CategoryFilter
         code="[ build books — filter ]"
         options={options}

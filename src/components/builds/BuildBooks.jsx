@@ -19,7 +19,7 @@ export default function BuildBooks({ builds, theme = "all" }) {
   const coverFor = (key) => builds.find((item) => item.theme === key)?.image;
 
   return (
-    <section id="build-books" className="mx-auto max-w-[1400px] scroll-mt-28 px-5 pb-14 md:px-10 md:pb-20">
+    <section id="build-books" className="mx-auto max-w-[1400px] scroll-mt-28 px-5 pb-14 pt-14 md:px-10 md:pb-20 md:pt-20">
       {active ? (
         <>
           <div className="flex flex-wrap items-center gap-5 border-b border-border/60 pb-6">
