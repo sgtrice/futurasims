@@ -45,7 +45,7 @@ export default function GalleryPreview({ items, outfits }) {
       <SectionHeader
         code="[ 02 — gallery ]"
         icon="cat"
-        title="The Runway"
+        title="The CAS Runway"
         action={
           <Link
             to="/gallery"
