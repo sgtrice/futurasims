@@ -44,14 +44,14 @@ function HomePage() {
       />
       <SeriesSection
         code="[ 04 — stories ]"
-        icon="curtain"
+        icon="alien"
         title="Stories"
         description="Cinematic story arcs with real sets, camera work and sound."
         items={byKind("stories")}
       />
       <SeriesSection
         code="[ 05 — challenges ]"
-        icon="alien"
+        icon="curtain"
         title="Challenges"
         description="Ridiculous rules, tight budgets, one save file."
         items={byKind("challenges")}
