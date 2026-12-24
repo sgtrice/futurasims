@@ -46,10 +46,16 @@ export default function HeroQuote({ heroImage, quote, dateLabel, nextEvent }) {
             <span className="gradient-text">Futura</span>
             <span className="text-foreground">Sims</span>
           </h1>
-          <p className="mt-7 max-w-xl text-[15px] leading-relaxed text-foreground/90 drop-shadow-[0_2px_12px_rgba(4,2,12,0.95)] md:text-lg">
-            Builds, character creation and story series from a neon-lit corner of the simulation.
-            New episodes weekly, live builds most Wednesdays.
-          </p>
+          <figure className="mt-8 max-w-2xl">
+            <div className="flex items-center gap-4">
+              <p className="mono-label text-[hsl(var(--neon-pink))]">Quote of the day</p>
+              <span className="mono-label hidden sm:block">{dateLabel}</span>
+            </div>
+            <blockquote className="font-quote mt-4 text-[1.25rem] font-medium leading-[1.3] tracking-[0.01em] drop-shadow-[0_2px_12px_rgba(4,2,12,0.95)] md:text-3xl">
+              “{quote?.text}”
+            </blockquote>
+            <figcaption className="mono-label mt-4">— {quote?.author}</figcaption>
+          </figure>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a
@@ -80,19 +86,6 @@ export default function HeroQuote({ heroImage, quote, dateLabel, nextEvent }) {
             </span>
           </div>
         )}
-      </div>
-
-      <div className="relative mx-auto -mt-14 max-w-[1400px] px-5 pb-4 md:px-10 md:-mt-20">
-        <figure className="rise max-w-4xl" style={{ "--d": "160ms" }}>
-          <div className="flex items-center justify-between gap-4">
-            <p className="mono-label text-[hsl(var(--neon-pink))]">Quote of the day</p>
-            <p className="mono-label hidden sm:block">{dateLabel}</p>
-          </div>
-          <blockquote className="font-quote mt-6 text-[1.4rem] font-medium leading-[1.3] tracking-[0.01em] md:text-4xl">
-            “{quote?.text}”
-          </blockquote>
-          <figcaption className="mono-label mt-6">— {quote?.author}</figcaption>
-        </figure>
       </div>
     </section>
   );
