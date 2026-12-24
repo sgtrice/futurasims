@@ -25,7 +25,7 @@ export const Route = createFileRoute("/_site/")({
 });
 
 function HomePage() {
-  const { series, events, nextEvent, gallery, downloads, news, quote, dateLabel } =
+  const { series, events, nextEvent, gallery, outfits, downloads, news, quote, dateLabel } =
     Route.useLoaderData();
 
   return (
@@ -39,7 +39,7 @@ function HomePage() {
       <SeriesGrid items={series} />
       <ThemesSection />
       <SchedulePreview events={events} />
-      <GalleryPreview items={gallery} />
+      <GalleryPreview items={gallery} outfits={outfits} />
       <DownloadsPreview items={downloads} />
       <NewsPreview items={news} />
     </>

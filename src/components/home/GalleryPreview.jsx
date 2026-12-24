@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import SectionHeader from "@/components/SectionHeader";
+import CasRunway from "@/components/cas/CasRunway";
 import useParallax from "@/hooks/useParallax";
 
 function Tile({ item, className = "", speed = 0.08 }) {
@@ -36,12 +37,11 @@ function Tile({ item, className = "", speed = 0.08 }) {
   );
 }
 
-export default function GalleryPreview({ items }) {
-  const [first, second, third, fourth] = items;
-  if (!first) return null;
+export default function GalleryPreview({ items, outfits }) {
+  const [first, second, third, fourth] = items || [];
 
   return (
-    <section className="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
+    <section id="gallery" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 py-20 md:px-10 md:py-28">
       <SectionHeader
         code="[ 03 — gallery ]"
         icon="cat"
@@ -57,12 +57,27 @@ export default function GalleryPreview({ items }) {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-12 md:gap-5">
-        <Tile item={first} className="col-span-2 aspect-[4/3] md:col-span-7 md:aspect-[16/11]" speed={0.1} />
-        <Tile item={second} className="col-span-1 aspect-[3/4] md:col-span-5 md:aspect-[16/11]" speed={0.05} />
-        {third && <Tile item={third} className="col-span-1 aspect-[3/4] md:col-span-5 md:aspect-[16/11]" speed={0.07} />}
-        {fourth && <Tile item={fourth} className="col-span-2 aspect-[4/3] md:col-span-7 md:aspect-[16/11]" speed={0.12} />}
+      <div className="mt-8">
+        <div className="mb-3 flex items-center justify-between gap-4">
+          <p className="mono-label text-[hsl(var(--neon-pink))]">[ cas — runway ]</p>
+          <Link
+            to="/gallery"
+            className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
+          >
+            See every look →
+          </Link>
+        </div>
+        <CasRunway outfits={outfits} />
       </div>
+
+      {first && (
+        <div className="mt-6 grid grid-cols-2 gap-4 md:mt-8 md:grid-cols-12 md:gap-5">
+          <Tile item={first} className="col-span-2 aspect-[4/3] md:col-span-7 md:aspect-[16/11]" speed={0.1} />
+          <Tile item={second} className="col-span-1 aspect-[3/4] md:col-span-5 md:aspect-[16/11]" speed={0.05} />
+          {third && <Tile item={third} className="col-span-1 aspect-[3/4] md:col-span-5 md:aspect-[16/11]" speed={0.07} />}
+          {fourth && <Tile item={fourth} className="col-span-2 aspect-[4/3] md:col-span-7 md:aspect-[16/11]" speed={0.12} />}
+        </div>
+      )}
     </section>
   );
 }

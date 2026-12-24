@@ -23,13 +23,14 @@ function todayISO() {
 export const getHomeData = createServerFn({ method: "GET" }).handler(async ({ context }) => {
   const base44 = context.getBase44();
 
-  const [series, events, gallery, downloads, news, quotes] = await Promise.all([
+  const [series, events, gallery, downloads, news, quotes, outfits] = await Promise.all([
     base44.entities.Series.list({ sort: "order", limit: 8 }),
     base44.entities.Event.list({ sort: "date", limit: 100 }),
     base44.entities.GalleryItem.list({ sort: "order", limit: 8 }),
     base44.entities.Download.list({ sort: "order", limit: 6 }),
     base44.entities.NewsPost.list({ sort: "-published_date", limit: 6 }),
     base44.entities.Quote.list({ limit: 60 }),
+    base44.entities.CasOutfit.list({ sort: "order", limit: 12 }),
   ]);
 
   const today = todayISO();
@@ -47,6 +48,7 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async ({ co
     events: upcoming,
     nextEvent,
     gallery: gallery.items.slice(0, 4),
+    outfits: outfits.items,
     downloads: downloads.items,
     news: news.items.slice(0, 3),
     quote,

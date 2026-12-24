@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import PageIntro from "@/components/PageIntro";
 import GalleryGrid from "@/components/gallery/GalleryGrid";
 import LookbookShelf from "@/components/gallery/LookbookShelf";
-import CasRunway from "@/components/cas/CasRunway";
 import { getCasOutfits, getGallery } from "@/lib/content";
 
 export const Route = createFileRoute("/_site/gallery")({
@@ -38,7 +37,6 @@ function GalleryPage() {
         description="Pick a lookbook to see every CAS look in it, with the pack breakdown and the sim file for each one."
         icon="cat"
       />
-      <CasRunway outfits={outfits} />
       <LookbookShelf outfits={outfits} />
       <GalleryGrid items={items} initialTheme={theme} />
     </>
