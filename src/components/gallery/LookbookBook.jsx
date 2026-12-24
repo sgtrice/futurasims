@@ -46,16 +46,6 @@ export default function LookbookBook({
             <span className="mono-label">{count} {countLabel}</span>
           </div>
 
-          <span className="icon-glow h-11 w-11 overflow-hidden rounded-full md:h-14 md:w-14">
-            <Image
-              src={lookbook.icon}
-              alt=""
-              aria-hidden="true"
-              className="h-full w-full object-cover"
-              fittingType="fill"
-            />
-          </span>
-
           <div>
             <span className="mono-label block text-[hsl(var(--neon-blue))]">{kindLabel}</span>
             <span className="mt-1.5 block font-heading text-lg uppercase tracking-[0.06em] md:text-2xl">

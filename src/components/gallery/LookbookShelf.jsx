@@ -34,15 +34,6 @@ export default function LookbookShelf({ outfits, theme = "all" }) {
                 />
               )}
               <span className="absolute inset-0 bg-gradient-to-br from-background/85 to-background/95" aria-hidden="true" />
-              <span className="icon-glow absolute inset-0 m-auto h-10 w-10 overflow-hidden rounded-full">
-                <Image
-                  src={active.icon}
-                  alt=""
-                  aria-hidden="true"
-                  className="h-full w-full object-cover"
-                  fittingType="fill"
-                />
-              </span>
             </span>
 
             <div className="min-w-0 flex-1">
