@@ -58,7 +58,7 @@ function BuildsPage() {
     <>
       <PageIntro
         code="[ 03 — builds ]"
-        title="Build books, floor plans and speed-builds."
+        title="Pushing the Limit"
         description="Pick a build book to see every lot inside it, then browse the renders by theme."
         icon="building"
       />
