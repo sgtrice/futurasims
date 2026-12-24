@@ -36,12 +36,12 @@ function HomePage() {
         dateLabel={dateLabel}
         nextEvent={nextEvent}
       />
-      <SeriesGrid items={series} />
-      <ThemesSection />
       <SchedulePreview events={events} />
       <GalleryPreview items={gallery} outfits={outfits} />
-      <DownloadsPreview items={downloads} />
+      <SeriesGrid items={series} />
+      <ThemesSection />
       <NewsPreview items={news} />
+      <DownloadsPreview items={downloads} />
     </>
   );
 }
