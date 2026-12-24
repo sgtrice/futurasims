@@ -25,6 +25,7 @@ function SchedulePage() {
     <>
       <PageIntro
         code="[ 02 — airing schedule ]"
+        icon="calendar"
         title="Every stream, premiere and upload in one place."
         description="Live builds most Wednesdays, new uploads midweek, story chapters every other Sunday. Expand any row for the full brief."
       />

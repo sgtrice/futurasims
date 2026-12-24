@@ -51,7 +51,7 @@ function HomePage() {
       />
       <SeriesSection
         code="[ 05 — challenges ]"
-        icon="curtain"
+        icon="trophy"
         title="Challenges"
         description="Ridiculous rules, tight budgets, one save file."
         items={byKind("challenges")}

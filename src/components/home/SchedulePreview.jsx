@@ -11,6 +11,7 @@ export default function SchedulePreview({ events, nextEvent }) {
       <div className="relative mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
         <SectionHeader
           code="[ 01 — airing schedule ]"
+          icon="calendar"
           title="What's airing next."
           action={
             <Link
