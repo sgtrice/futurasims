@@ -6,9 +6,11 @@ import OutfitDialog from "@/components/gallery/OutfitDialog";
 import OutfitCard from "@/components/cas/OutfitCard";
 import { LOOKBOOKS } from "@/lib/lookbooks";
 
-export default function LookbookShelf({ outfits }) {
+export default function LookbookShelf({ outfits, theme = "all" }) {
   const [openKey, setOpenKey] = useState(null);
   const [selected, setSelected] = useState(null);
+
+  const books = theme === "all" ? LOOKBOOKS : LOOKBOOKS.filter((book) => book.key === theme);
 
   const active = LOOKBOOKS.find((lookbook) => lookbook.key === openKey);
   const activeOutfits = active ? outfits.filter((outfit) => outfit.theme === active.key) : [];
@@ -85,7 +87,7 @@ export default function LookbookShelf({ outfits }) {
           </p>
 
           <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-            {LOOKBOOKS.map((lookbook) => (
+            {books.map((lookbook) => (
               <LookbookBook
                 key={lookbook.key}
                 lookbook={lookbook}

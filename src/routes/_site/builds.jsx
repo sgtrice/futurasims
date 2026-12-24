@@ -1,11 +1,10 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import PageIntro from "@/components/PageIntro";
 import BuildBooks from "@/components/builds/BuildBooks";
-import GalleryGrid from "@/components/gallery/GalleryGrid";
+import CategoryFilter from "@/components/CategoryFilter";
 import { getBuilds } from "@/lib/content";
-import { THEME_GROUPS } from "@/lib/themes";
-
-const BUILDING_GROUPS = THEME_GROUPS.filter((group) => group.key === "building");
+import { BUILD_BOOKS } from "@/lib/buildbooks";
 
 export const Route = createFileRoute("/_site/builds")({
   head: () => ({
@@ -27,6 +26,13 @@ export const Route = createFileRoute("/_site/builds")({
 
 function BuildsPage() {
   const { builds } = Route.useLoaderData();
+  const [activeTheme, setActiveTheme] = useState("all");
+
+  const options = BUILD_BOOKS.map((book) => ({
+    value: book.key,
+    label: book.label,
+    count: builds.filter((item) => item.theme === book.key).length,
+  }));
 
   return (
     <>
@@ -36,8 +42,14 @@ function BuildsPage() {
         description="Pick a build book to see every lot inside it, then browse the renders by theme."
         icon="building"
       />
-      <GalleryGrid items={builds} groups={BUILDING_GROUPS} />
-      <BuildBooks builds={builds} />
+      <CategoryFilter
+        code="[ build books — filter ]"
+        options={options}
+        value={activeTheme}
+        onChange={setActiveTheme}
+        total={builds.length}
+      />
+      <BuildBooks builds={builds} theme={activeTheme} />
     </>
   );
 }

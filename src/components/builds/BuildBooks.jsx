@@ -6,9 +6,11 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { BUILD_BOOKS, buildBookLabel } from "@/lib/buildbooks";
 import { themeLabel } from "@/lib/themes";
 
-export default function BuildBooks({ builds }) {
+export default function BuildBooks({ builds, theme = "all" }) {
   const [openKey, setOpenKey] = useState(null);
   const [selected, setSelected] = useState(null);
+
+  const books = theme === "all" ? BUILD_BOOKS : BUILD_BOOKS.filter((book) => book.key === theme);
 
   const active = BUILD_BOOKS.find((book) => book.key === openKey);
   const activeBuilds = active ? builds.filter((item) => item.theme === active.key) : [];
@@ -106,7 +108,7 @@ export default function BuildBooks({ builds }) {
           </p>
 
           <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-            {BUILD_BOOKS.map((book) => (
+            {books.map((book) => (
               <LookbookBook
                 key={book.key}
                 lookbook={book}

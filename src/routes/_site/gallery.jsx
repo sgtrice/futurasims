@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import PageIntro from "@/components/PageIntro";
-import GalleryGrid from "@/components/gallery/GalleryGrid";
+import CategoryFilter from "@/components/CategoryFilter";
 import LookbookShelf from "@/components/gallery/LookbookShelf";
-import { getCasOutfits, getGallery } from "@/lib/content";
+import { getCasOutfits } from "@/lib/content";
+import { LOOKBOOKS } from "@/lib/lookbooks";
 
 export const Route = createFileRoute("/_site/gallery")({
   validateSearch: (search) => ({
@@ -14,20 +16,27 @@ export const Route = createFileRoute("/_site/gallery")({
       {
         name: "description",
         content:
-          "Renders from every build and story set, plus the CAS lookbooks — futuristic, throwback, solar punk and luxury — with sims you can download.",
+          "The CAS lookbooks — futuristic, throwback, solar punk and luxury — with the pack breakdown and the sim file for every look.",
       },
     ],
   }),
   loader: async () => {
-    const [items, outfits] = await Promise.all([getGallery(), getCasOutfits()]);
-    return { items, outfits };
+    const outfits = await getCasOutfits();
+    return { outfits };
   },
   component: GalleryPage,
 });
 
 function GalleryPage() {
-  const { items, outfits } = Route.useLoaderData();
+  const { outfits } = Route.useLoaderData();
   const { theme } = Route.useSearch();
+  const [activeTheme, setActiveTheme] = useState(theme || "all");
+
+  const options = LOOKBOOKS.map((book) => ({
+    value: book.key,
+    label: book.label,
+    count: outfits.filter((outfit) => outfit.theme === book.key).length,
+  }));
 
   return (
     <>
@@ -37,8 +46,14 @@ function GalleryPage() {
         description="Pick a lookbook to see every CAS look in it, with the pack breakdown and the sim file for each one."
         icon="cat"
       />
-      <GalleryGrid items={items} initialTheme={theme} />
-      <LookbookShelf outfits={outfits} />
+      <CategoryFilter
+        code="[ lookbooks — filter ]"
+        options={options}
+        value={activeTheme}
+        onChange={setActiveTheme}
+        total={outfits.length}
+      />
+      <LookbookShelf outfits={outfits} theme={activeTheme} />
     </>
   );
 }
