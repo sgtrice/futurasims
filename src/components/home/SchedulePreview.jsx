@@ -10,7 +10,7 @@ export default function SchedulePreview({ events }) {
       <div className="absolute inset-0 aurora opacity-40" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
         <SectionHeader
-          code="[ 02 — airing schedule ]"
+          code="[ 01 — airing schedule ]"
           title="What's airing next."
           action={
             <Link

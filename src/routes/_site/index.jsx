@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import HeroQuote from "@/components/home/HeroQuote";
 import SeriesGrid from "@/components/home/SeriesGrid";
-import ThemesSection from "@/components/home/ThemesSection";
 import SchedulePreview from "@/components/home/SchedulePreview";
 import GalleryPreview from "@/components/home/GalleryPreview";
 import DownloadsPreview from "@/components/home/DownloadsPreview";
@@ -39,7 +38,6 @@ function HomePage() {
       <SchedulePreview events={events} />
       <GalleryPreview items={gallery} outfits={outfits} />
       <SeriesGrid items={series} />
-      <ThemesSection />
       <NewsPreview items={news} />
       <DownloadsPreview items={downloads} />
     </>
