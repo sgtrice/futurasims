@@ -8,7 +8,7 @@ export const ICONS = {
   panda: { src: `${BASE}/7c0c47c82e61f870a692e669ae01dcd5_futurasims-panda.png`, label: "Goodies panda" },
   curtain: { src: `${BASE}/f314b72b6b9412346b713492de5a9ef6_futurasims-curtain.png`, label: "Ideas curtain" },
   building: { src: `${BASE}/5320e56f6314c0a4645caeb087fd0052_futurasims-building.png`, label: "Sims 4 builds" },
-  calendar: { src: `${BASE}/dc6517172365ce39ee11e045dad3effe_futurasims-calendar-v2.png`, label: "Airing schedule calendar" },
-  trophy: { src: `${BASE}/bbd598a75e0a86878b98d90ea5b1f93e_futurasims-trophy-512.png`, label: "Challenges trophy" },
+  calendar: { src: `${BASE}/35ad5d3249eae61e30763f790a8e65ad_futurasims-calendar-v3.png`, label: "Airing schedule calendar" },
+  trophy: { src: `${BASE}/2b94f00e295f8b03ffa71f9dd87a6902_futurasims-trophy-v3.png`, label: "Challenges trophy" },
   download: { src: `${BASE}/8c4eebfb06f0a43a0b894c36631ab1c1_futurasims-download-512.png`, label: "Free downloads" },
 };
