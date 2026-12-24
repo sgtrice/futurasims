@@ -8,7 +8,7 @@ export default function NewsPreview({ items }) {
   if (!featured) return null;
 
   return (
-    <section className="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
+    <section className="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-20">
       <SectionHeader
         code="[ 06 — ideas & shorts ]"
         icon="curtain"

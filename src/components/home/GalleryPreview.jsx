@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 export default function GalleryPreview({ outfits }) {
   return (
-    <section id="gallery" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 py-20 md:px-10 md:py-28">
+    <section id="gallery" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 py-20 md:px-10 md:py-20">
       <SectionHeader
         code="[ 02 — cas ]"
         icon="cat"

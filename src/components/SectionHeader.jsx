@@ -2,7 +2,7 @@ import NeonIcon from "@/components/icons/NeonIcon";
 
 export default function SectionHeader({ code, title, description, action, icon }) {
   return (
-    <div className="mb-10 md:mb-14">
+    <div className="mb-10 md:mb-10">
       <div className="flex items-center gap-4">
         <span className="mono-label text-[hsl(var(--neon-blue))]">{code}</span>
         <span className="h-px flex-1 bg-border" />

@@ -7,7 +7,7 @@ export default function SeriesSection({ id, code, title, description, icon, item
   return (
     <section
       id={id}
-      className="mx-auto max-w-[1400px] scroll-mt-20 px-5 py-20 md:px-10 md:py-28"
+      className="mx-auto max-w-[1400px] scroll-mt-20 px-5 py-20 md:px-10 md:py-20"
     >
       <SectionHeader code={code} icon={icon} title={title} description={description} />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-5">

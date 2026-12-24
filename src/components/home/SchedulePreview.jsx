@@ -8,7 +8,7 @@ export default function SchedulePreview({ events, nextEvent }) {
   return (
     <section className="relative overflow-hidden border-y border-border/60 bg-[hsl(var(--ink))]/60">
       <div className="absolute inset-0 aurora opacity-40" aria-hidden="true" />
-      <div className="relative mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
+      <div className="relative mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-20">
         <SectionHeader
           code="[ 01 — airing schedule ]"
           icon="calendar"
