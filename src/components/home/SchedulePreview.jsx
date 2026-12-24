@@ -4,7 +4,7 @@ import SectionHeader from "@/components/SectionHeader";
 import EventRow from "@/components/EventRow";
 import { formatDay } from "@/lib/format";
 
-export default function SchedulePreview({ events }) {
+export default function SchedulePreview({ events, nextEvent }) {
   return (
     <section className="relative overflow-hidden border-y border-border/60 bg-[hsl(var(--ink))]/60">
       <div className="absolute inset-0 aurora opacity-40" aria-hidden="true" />
@@ -24,6 +24,15 @@ export default function SchedulePreview({ events }) {
         />
 
         <div className="md:pl-4">
+          {nextEvent && (
+            <div className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-border/70 py-4">
+              <span className="mono-label text-[hsl(var(--neon-pink))]">Next up</span>
+              <span className="font-heading text-sm uppercase tracking-[0.1em] md:text-base">{nextEvent.title}</span>
+              <span className="mono-label">
+                {nextEvent.dayLabel} — {nextEvent.start_time} {nextEvent.location ? `— ${nextEvent.location}` : ""}
+              </span>
+            </div>
+          )}
           {events.map((event) => (
             <EventRow key={event.id} event={event} dayLabel={formatDay(event.date)} />
           ))}

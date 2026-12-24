@@ -4,7 +4,7 @@ import { ArrowUpRight, CalendarDays } from "lucide-react";
 import useParallax from "@/hooks/useParallax";
 import NeonIcon from "@/components/icons/NeonIcon";
 
-export default function HeroQuote({ heroImage, quote, dateLabel, nextEvent }) {
+export default function HeroQuote({ heroImage, quote, dateLabel }) {
   const { ref, offset } = useParallax(0.15);
 
   return (
@@ -76,16 +76,6 @@ export default function HeroQuote({ heroImage, quote, dateLabel, nextEvent }) {
             </Link>
           </div>
         </div>
-
-        {nextEvent && (
-          <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-foreground/15 pt-5">
-            <span className="mono-label text-[hsl(var(--neon-pink))]">Next up</span>
-            <span className="font-heading text-sm uppercase tracking-[0.1em] md:text-base">{nextEvent.title}</span>
-            <span className="mono-label">
-              {nextEvent.dayLabel} — {nextEvent.start_time} {nextEvent.location ? `— ${nextEvent.location}` : ""}
-            </span>
-          </div>
-        )}
       </div>
     </section>
   );

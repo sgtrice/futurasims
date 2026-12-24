@@ -29,13 +29,8 @@ function HomePage() {
 
   return (
     <>
-      <HeroQuote
-        heroImage={BRAND.heroImage}
-        quote={quote}
-        dateLabel={dateLabel}
-        nextEvent={nextEvent}
-      />
-      <SchedulePreview events={events} />
+      <HeroQuote heroImage={BRAND.heroImage} quote={quote} dateLabel={dateLabel} />
+      <SchedulePreview events={events} nextEvent={nextEvent} />
       <GalleryPreview items={gallery} outfits={outfits} />
       <SeriesGrid items={series} />
       <NewsPreview items={news} />
