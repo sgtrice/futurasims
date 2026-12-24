@@ -35,7 +35,11 @@ export default function HeroQuote({ heroImage, quote, dateLabel }) {
 
       <div className="relative mx-auto flex min-h-[74vh] max-w-[1400px] flex-col justify-end px-5 pb-24 pt-20 md:min-h-[86vh] md:px-10 md:pb-32 md:pt-28">
         <div className="rise max-w-3xl">
-          <NeonIcon name="woman" alt="FuturaSims creator" className="drift mb-4 h-14 w-14" />
+          <NeonIcon
+            name="woman"
+            alt="FuturaSims creator"
+            className="drift mb-5 h-24 w-24 md:h-32 md:w-32"
+          />
           <p className="mono-label text-[hsl(var(--neon-blue))]">[ transmission_01 — the studio ]</p>
           <h1 className="mt-6 font-heading text-[12vw] font-semibold uppercase leading-[0.95] tracking-[-0.02em] drop-shadow-[0_6px_28px_rgba(4,2,12,0.95)] sm:text-[9vw] md:text-[6rem]">
             <span className="gradient-text">Futura</span>
