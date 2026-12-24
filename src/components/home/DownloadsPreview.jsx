@@ -8,9 +8,9 @@ export default function DownloadsPreview({ items }) {
     <section className="relative border-y border-border/60 bg-[hsl(var(--ink))]/60">
       <div className="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
         <SectionHeader
-          code="[ 05 — downloads ]"
+          code="[ 05 — free treats ]"
           icon="panda"
-          title="Take the files with you."
+          title="Free Treats."
           description="Tray files, CC lists, wallpapers and pose packs. Free, always."
           action={
             <Link
