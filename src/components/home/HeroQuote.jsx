@@ -26,13 +26,6 @@ export default function HeroQuote({ heroImage, quote, dateLabel }) {
         <div className="absolute inset-0 aurora opacity-25 mix-blend-screen" />
       </div>
 
-      <div
-        className="pointer-events-none absolute right-40 top-56 hidden xl:block"
-        aria-hidden="true"
-      >
-        <NeonIcon name="alien" className="h-20 w-20 -rotate-6" />
-      </div>
-
       <div className="relative mx-auto flex min-h-[74vh] max-w-[1400px] flex-col justify-end px-5 pb-24 pt-20 md:min-h-[86vh] md:px-10 md:pb-32 md:pt-28">
         <div className="rise max-w-3xl">
           <NeonIcon

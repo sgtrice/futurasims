@@ -1,6 +1,50 @@
+
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { formatDay } from "@/lib/format";
+
+const quotes = [
+  {
+    text: "Every world begins with a little imagination.",
+    author: "FuturaSims",
+  },
+  {
+    text: "Build the life you dream of, one detail at a time.",
+    author: "FuturaSims",
+  },
+  {
+    text: "Creativity is where the ordinary becomes extraordinary.",
+    author: "FuturaSims",
+  },
+  {
+    text: "Your story deserves a world of its own.",
+    author: "FuturaSims",
+  },
+  {
+    text: "A little chaos, a lot of creativity, and endless possibilities.",
+    author: "FuturaSims",
+  },
+  {
+    text: "Design your dreams. Build your reality.",
+    author: "FuturaSims",
+  },
+  {
+    text: "The best stories are the ones you create yourself.",
+    author: "FuturaSims",
+  },
+  {
+    text: "Every pixel holds a possibility.",
+    author: "FuturaSims",
+  },
+  {
+    text: "Let your imagination glow brighter than the neon lights.",
+    author: "FuturaSims",
+  },
+  {
+    text: "There are no limits in a world built by you.",
+    author: "FuturaSims",
+  },
+];
 
 const DATE_FMT = new Intl.DateTimeFormat("en-US", {
   month: "short",
@@ -20,92 +64,52 @@ function todayISO() {
   return ISO_FMT.format(new Date());
 }
 
-export const getHomeData = createServerFn({ method: "GET" }).handler(async ({ context }) => {
-  const base44 = context.getBase44();
+const dayNumber = Math.floor(Date.now() / 86400000);
+const quote = quotes[dayNumber % quotes.length];
 
-  const [series, events, gallery, downloads, news, quotes, outfits] = await Promise.all([
-    base44.entities.Series.list({ sort: "order", limit: 8 }),
-    base44.entities.Event.list({ sort: "date", limit: 100 }),
-    base44.entities.GalleryItem.list({ sort: "order", limit: 8 }),
-    base44.entities.Download.list({ sort: "order", limit: 6 }),
-    base44.entities.NewsPost.list({ sort: "-published_date", limit: 6 }),
-    base44.entities.Quote.list({ limit: 60 }),
-    base44.entities.CasOutfit.list({ sort: "order", limit: 12 }),
-  ]);
+export const getHomeData = createServerFn({ method: "GET" }).handler(
+  async () => {
+    return {
+      series: [],
+      events: [],
+      nextEvent: null,
+      gallery: [],
+      outfits: [],
+      downloads: [],
+      news: [],
+      quote,
+      dateLabel: DATE_FMT.format(new Date()),
+    };
+  },
+);
 
-  const today = todayISO();
-  const upcoming = events.items.filter((event) => event.date >= today).slice(0, 4);
-  const nextEvent = upcoming[0]
-    ? { ...upcoming[0], dayLabel: formatDay(upcoming[0].date).full }
-    : null;
+export const getSchedule = createServerFn({ method: "GET" }).handler(
+  async () => ({
+    events: [],
+    today: todayISO(),
+  }),
+);
 
-  const quoteList = quotes.items;
-  const dayNumber = Math.floor(Date.parse(today) / 86400000);
-  const quote = quoteList.length ? quoteList[dayNumber % quoteList.length] : null;
+export const getGallery = createServerFn({ method: "GET" }).handler(
+  async () => [],
+);
 
-  return {
-    series: series.items,
-    events: upcoming,
-    nextEvent,
-    gallery: gallery.items.slice(0, 4),
-    outfits: outfits.items,
-    downloads: downloads.items,
-    news: news.items.slice(0, 3),
-    quote,
-    dateLabel: DATE_FMT.format(new Date()),
-  };
-});
+export const getBuilds = createServerFn({ method: "GET" }).handler(
+  async () => [],
+);
 
-export const getSchedule = createServerFn({ method: "GET" }).handler(async ({ context }) => {
-  const base44 = context.getBase44();
-  const events = await base44.entities.Event.list({ sort: "date", limit: 200 });
-  return { events: events.items, today: todayISO() };
-});
+export const getCasOutfits = createServerFn({ method: "GET" }).handler(
+  async () => [],
+);
 
-export const getGallery = createServerFn({ method: "GET" }).handler(async ({ context }) => {
-  const base44 = context.getBase44();
-  const items = await base44.entities.GalleryItem.list({ sort: "order", limit: 200 });
-  return items.items;
-});
+export const getDownloads = createServerFn({ method: "GET" }).handler(
+  async () => [],
+);
 
-export const getBuilds = createServerFn({ method: "GET" }).handler(async ({ context }) => {
-  const base44 = context.getBase44();
-  const items = await base44.entities.GalleryItem.filter(
-    { category: "build" },
-    { sort: "order", limit: 200 },
-  );
-  return items.items;
-});
-
-export const getCasOutfits = createServerFn({ method: "GET" }).handler(async ({ context }) => {
-  const base44 = context.getBase44();
-  const outfits = await base44.entities.CasOutfit.list({ sort: "order", limit: 24 });
-  return outfits.items;
-});
-
-export const getDownloads = createServerFn({ method: "GET" }).handler(async ({ context }) => {
-  const base44 = context.getBase44();
-  const items = await base44.entities.Download.list({ sort: "order", limit: 100 });
-  return items.items;
-});
-
-export const getNews = createServerFn({ method: "GET" }).handler(async ({ context }) => {
-  const base44 = context.getBase44();
-  const posts = await base44.entities.NewsPost.list({ sort: "-published_date", limit: 100 });
-  return posts.items;
-});
+export const getNews = createServerFn({ method: "GET" }).handler(
+  async () => [],
+);
 
 export const getPost = createServerFn({ method: "GET" })
   .validator(z.object({ slug: z.string().min(1).max(200) }))
-  .handler(async ({ data, context }) => {
-    const base44 = context.getBase44();
-    const matches = await base44.entities.NewsPost.filter({ slug: data.slug }, { limit: 1 });
-    const post = matches.items?.[0] ?? null;
-    if (!post) return null;
-
-    const recent = await base44.entities.NewsPost.list({ sort: "-published_date", limit: 4 });
-    return {
-      post,
-      related: recent.items.filter((item) => item.id !== post.id).slice(0, 2),
-    };
-  });
+  .handler(async () => null);
