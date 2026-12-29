@@ -94,7 +94,7 @@ export function lookbookLabel(value) {
 }
 
 
-const IMAGEBASE = "src/images/cas";
+const IMAGEBASE = `${import.meta.env.BASE_URL}images/cas`;
 
 export const CASOUTFITS = [
   {
