@@ -85,7 +85,10 @@ export default function LookbookShelf({ outfits, theme = "all" }) {
                 cover={coverFor(lookbook.key)}
                 count={countFor(lookbook.key)}
                 countLabel={countFor(lookbook.key) === 1 ? "look" : "looks"}
-                onSelect={() => setOpenKey(lookbook.key)}
+                onSelect={() => {
+                  setOpenKey(lookbook.key);
+                  window.scrollTo({ top: 600, behavior: "smooth" });
+                }}
               />
             ))}
           </div>

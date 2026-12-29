@@ -2,6 +2,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { formatDay } from "@/lib/format";
+import { CASOUTFITS } from "@/lib/lookbooks";
 
 const quotes = [
   {
@@ -46,6 +47,7 @@ const quotes = [
   },
 ];
 
+
 const DATE_FMT = new Intl.DateTimeFormat("en-US", {
   month: "short",
   day: "numeric",
@@ -74,7 +76,7 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(
       events: [],
       nextEvent: null,
       gallery: [],
-      outfits: [],
+      outfits: await getCasOutfits(),
       downloads: [],
       news: [],
       quote,
@@ -99,7 +101,7 @@ export const getBuilds = createServerFn({ method: "GET" }).handler(
 );
 
 export const getCasOutfits = createServerFn({ method: "GET" }).handler(
-  async () => [],
+  async () => { return CASOUTFITS; },
 );
 
 export const getDownloads = createServerFn({ method: "GET" }).handler(
