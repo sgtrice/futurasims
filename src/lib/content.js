@@ -1,7 +1,4 @@
 
-import { createServerFn } from "@tanstack/react-start";
-import { z } from "zod";
-import { formatDay } from "@/lib/format";
 import { CASOUTFITS } from "@/lib/lookbooks";
 
 const quotes = [
@@ -69,49 +66,47 @@ function todayISO() {
 const dayNumber = Math.floor(Date.now() / 86400000);
 const quote = quotes[dayNumber % quotes.length];
 
-export const getHomeData = createServerFn({ method: "GET" }).handler(
-  async () => {
+export async function getHomeData() {
     return {
       series: [],
       events: [],
       nextEvent: null,
-      gallery: [],
+      gallery: await getGallery(),
       outfits: await getCasOutfits(),
-      downloads: [],
-      news: [],
+      downloads: await getDownloads(),
+      news: await getNews(),
       quote,
       dateLabel: DATE_FMT.format(new Date()),
     };
-  },
-);
+}
 
-export const getSchedule = createServerFn({ method: "GET" }).handler(
-  async () => ({
+export async function getSchedule() {
+  return {
     events: [],
     today: todayISO(),
-  }),
-);
+  };
+}
 
-export const getGallery = createServerFn({ method: "GET" }).handler(
-  async () => [],
-);
+export async function getGallery() {
+  return [];
+};
 
-export const getBuilds = createServerFn({ method: "GET" }).handler(
-  async () => [],
-);
+export async function getBuilds() {
+  return [];
+}
 
-export const getCasOutfits = createServerFn({ method: "GET" }).handler(
-  async () => { return CASOUTFITS; },
-);
+export async function getCasOutfits() {
+  return CASOUTFITS;
+}
 
-export const getDownloads = createServerFn({ method: "GET" }).handler(
-  async () => [],
-);
+export async function getDownloads() {
+  return [];
+}
 
-export const getNews = createServerFn({ method: "GET" }).handler(
-  async () => [],
-);
+export async function getNews() {
+  return [];
+}
 
-export const getPost = createServerFn({ method: "GET" })
-  .validator(z.object({ slug: z.string().min(1).max(200) }))
-  .handler(async () => null);
+export async function getPost({ slug }) {
+  return null;
+}
