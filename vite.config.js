@@ -24,6 +24,8 @@ const BROWSER_PREBUNDLE = [
 ];
 
 export default defineConfig({
+  base: "/futurasims/",
+
   optimizeDeps: { include: [...PREBUNDLE, ...BROWSER_PREBUNDLE] },
   environments: {
     ssr: {
@@ -42,7 +44,14 @@ export default defineConfig({
     }),
     // No inspector: a restarted dev server would race the old one for port 9229 and crash.
     cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: false }),
-    tanstackStart({ srcDirectory: "src" }),
+    tanstackStart({ 
+      srcDirectory: "src",
+      prerender: {
+        enabled: true,
+        crawlLinks: true,
+        failOnError: true,
+      },
+    }),
     react(),
   ],
 });
