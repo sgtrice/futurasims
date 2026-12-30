@@ -34,9 +34,9 @@ export default function SiteFooter() {
             <ul className="mt-5 space-y-3 text-sm">
               {[
                 { to: "/schedule", label: "Airing schedule" },
-                { to: "/gallery", label: "Gallery" },
+                { to: "/gallery", label: "CAS" },
                 { to: "/downloads", label: "Sweet Treats" },
-                { to: "/news", label: "News" },
+                { to: "/builds", label: "Builds" },
               ].map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="text-muted-foreground transition-colors hover:text-foreground">

@@ -70,7 +70,7 @@ const quote = quotes[dayNumber % quotes.length];
 export async function getHomeData() {
     return {
       series: [],
-      events: (await getSchedule()).events,
+      events: (await getSchedule()).events.slice(0, 3),
       nextEvent: EVENTS.find(event => new Date(event.date) >= new Date()) || null,
       gallery: await getGallery(),
       outfits: await getCasOutfits(),
