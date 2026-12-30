@@ -1,5 +1,5 @@
 
-import { CASOUTFITS } from "@/lib/lookbooks";
+import { CASOUTFITS } from "@/lib/data/casOutfits";
 
 const quotes = [
   {

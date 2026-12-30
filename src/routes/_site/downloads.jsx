@@ -24,7 +24,7 @@ function DownloadsPage() {
   return (
     <>
       <PageIntro
-        code="[ 04 — downloads ]"
+        code="[ 05 — sweet treats ]"
         title="Take the files with you."
         description="Tray files, CC lists, wallpapers and pose packs. Free to use, credit appreciated, no paywalls."
         icon="panda"

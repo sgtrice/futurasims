@@ -44,17 +44,17 @@ function HomePage() {
         items={byKind("building")}
         className="md:pt-8"
       />
-      <SeriesSection
+      {/* <SeriesSection
         id="interiors"
         code="[ 04 — interiors ]"
         icon="alien"
         title="Interiors"
         description="Room-by-room interior tours with styling notes, palettes and every pack used."
         items={byKind("interiors", "stories")}
-      />
+      /> */}
       <SeriesSection
         id="challenges"
-        code="[ 05 — challenges ]"
+        code="[ 04 — challenges ]"
         icon="trophy"
         title="Challenges"
         description="Ridiculous rules, tight budgets, one save file."

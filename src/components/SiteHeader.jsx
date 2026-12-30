@@ -8,10 +8,10 @@ const NAV = [
   { to: "/schedule", label: "Schedule", code: "01" },
   { to: "/gallery", label: "CAS", code: "02" },
   { to: "/builds", label: "Builds", code: "03" },
-  { to: "/", hash: "interiors", label: "Interiors", code: "04" },
-  { to: "/", hash: "challenges", label: "Challenges", code: "05" },
-  { to: "/news", label: "News", code: "06" },
-  { to: "/downloads", label: "Downloads", code: "07" },
+  //{ to: "/", hash: "interiors", label: "Interiors", code: "04" },
+  { to: "/", hash: "challenges", label: "Challenges", code: "04" },
+  //{ to: "/news", label: "News", code: "06" },
+  { to: "/downloads", label: "Sweet Treats", code: "05" },
 ];
 
 export default function SiteHeader() {

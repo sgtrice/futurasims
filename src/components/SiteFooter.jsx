@@ -35,7 +35,7 @@ export default function SiteFooter() {
               {[
                 { to: "/schedule", label: "Airing schedule" },
                 { to: "/gallery", label: "Gallery" },
-                { to: "/downloads", label: "Downloads" },
+                { to: "/downloads", label: "Sweet Treats" },
                 { to: "/news", label: "News" },
               ].map((item) => (
                 <li key={item.to}>
