@@ -3,12 +3,13 @@ import { ArrowRight } from "lucide-react";
 import SectionHeader from "@/components/SectionHeader";
 import EventRow from "@/components/EventRow";
 import { formatDay } from "@/lib/format";
+import { formatLocalTime } from "@/lib/timezone";
 
 export default function SchedulePreview({ events, nextEvent }) {
 
   console.log('events: ', events);
 
-  
+
   return (
     <section className="relative overflow-hidden border-y border-border/60 bg-[hsl(var(--ink))]/60">
       <div className="absolute inset-0 aurora opacity-40" aria-hidden="true" />
@@ -34,7 +35,7 @@ export default function SchedulePreview({ events, nextEvent }) {
               <span className="mono-label text-[hsl(var(--neon-pink))]">Next up</span>
               <span className="font-heading text-sm uppercase tracking-[0.1em] md:text-base">{nextEvent.title}</span>
               <span className="mono-label">
-                {nextEvent.dayLabel} — {nextEvent.start_time} {nextEvent.location ? `— ${nextEvent.location}` : ""}
+                {nextEvent.dayLabel} — {formatLocalTime(nextEvent.date, nextEvent.start_time)} {nextEvent.location ? `— ${nextEvent.location}` : ""}
               </span>
             </div>
           )}

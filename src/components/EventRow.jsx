@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ChevronDown, MapPin } from "lucide-react";
+import { formatLocalTime } from "@/lib/timezone";
 
 const TYPE_STYLES = {
   stream: "text-[hsl(var(--neon-blue))] border-[hsl(var(--neon-blue))]/40",
@@ -30,7 +31,7 @@ export default function EventRow({ event, dayLabel }) {
         </div>
 
         <div className="w-14 shrink-0 md:w-20">
-          <p className="font-mono text-xs text-foreground/85 md:text-sm">{event.start_time}</p>
+          <p className="font-mono text-xs text-foreground/85 md:text-sm">{formatLocalTime(event.date, event.start_time)}</p>
         </div>
 
         <div className="min-w-0 flex-1">
@@ -62,8 +63,10 @@ export default function EventRow({ event, dayLabel }) {
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">{event.description}</p>
           <p className="mono-label mt-4 flex items-center gap-2">
             <MapPin className="h-3 w-3 text-[hsl(var(--neon-pink))]" aria-hidden="true" />
-            {event.location} — {event.start_time}
-            {event.end_time ? ` to ${event.end_time}` : ""}
+            {event.location} — {formatLocalTime(event.date, event.start_time)}
+            {event.end_time 
+              ? ` to ${formatLocalTime(event.date, event.end_time)}` 
+              : ""}
           </p>
         </div>
       )}
