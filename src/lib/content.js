@@ -1,5 +1,6 @@
 
 import { CASOUTFITS } from "@/lib/data/casOutfits";
+import { EVENTS } from "@/lib/data/events";
 
 const quotes = [
   {
@@ -69,8 +70,8 @@ const quote = quotes[dayNumber % quotes.length];
 export async function getHomeData() {
     return {
       series: [],
-      events: [],
-      nextEvent: null,
+      events: (await getSchedule()).events,
+      nextEvent: EVENTS.find(event => new Date(event.date) >= new Date()) || null,
       gallery: await getGallery(),
       outfits: await getCasOutfits(),
       downloads: await getDownloads(),
@@ -82,7 +83,7 @@ export async function getHomeData() {
 
 export async function getSchedule() {
   return {
-    events: [],
+    events: EVENTS,
     today: todayISO(),
   };
 }

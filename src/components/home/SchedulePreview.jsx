@@ -5,6 +5,10 @@ import EventRow from "@/components/EventRow";
 import { formatDay } from "@/lib/format";
 
 export default function SchedulePreview({ events, nextEvent }) {
+
+  console.log('events: ', events);
+
+  
   return (
     <section className="relative overflow-hidden border-y border-border/60 bg-[hsl(var(--ink))]/60">
       <div className="absolute inset-0 aurora opacity-40" aria-hidden="true" />
